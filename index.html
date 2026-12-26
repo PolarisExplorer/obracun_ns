@@ -24,7 +24,7 @@
         }
         *{box-sizing:border-box;margin:0;padding:0}
         body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh}
-        input,select,button{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;outline:none}
+        input,button{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;outline:none}
         button{cursor:pointer}
         input[type=number]{appearance:textfield;-moz-appearance:textfield}
         input[type=number]::-webkit-inner-spin-button,
@@ -62,7 +62,7 @@
         .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
         .form-group label{display:block}
         .form-group input{width:100%;font-size:20px;padding:10px 0;border-bottom:1px solid var(--ink)}
-        .form-group input:focus,.cost-desc:focus,.cost-amount:focus,.cost-curr:focus,.inp-slike200:focus{border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red);outline:none}
+        .form-group input:focus,.inp-slike200:focus{border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red);outline:none}
         ::placeholder{color:var(--grey);opacity:1}
 
         /* ---------- Statistika ---------- */
@@ -90,19 +90,7 @@
         td small{display:block;margin-top:4px;color:var(--grey);font-size:14px}
         .tip{font-weight:700}
         .total-row td{border-bottom:0;padding-top:20px;font-size:clamp(20px,2.6vw,30px);font-weight:900;letter-spacing:-.04em}
-        .cost-desc,.cost-amount,.cost-curr,.inp-slike200{font-size:18px;padding:6px 0;border-bottom:1px solid transparent}
-        .cost-desc,.cost-amount{width:100%}
-        .cost-amount,.inp-slike200{font-weight:700}
-        .cost-curr{cursor:pointer}
-        .inp-slike200{width:88px;border-bottom-color:var(--ink)}
-        .del-btn{width:44px;height:44px;font-size:18px;color:var(--red-text)}
-        .del-btn:hover{background:var(--red);color:#fff}
-        .add-btn{
-            width:100%;margin-top:22px;padding:18px;border:1px solid var(--ink);
-            display:flex;justify-content:space-between;text-align:left;
-            font-size:clamp(18px,2.4vw,28px);font-weight:800;letter-spacing:-.04em;
-        }
-        .add-btn:hover{background:var(--ink);color:var(--paper)}
+        .inp-slike200{width:88px;padding:6px 0;font-size:18px;font-weight:700;border-bottom:1px solid var(--ink)}
 
         /* ---------- Finalni obračun ---------- */
         .final{background:var(--ink);color:var(--paper);border-top:0;padding-top:28px;padding-bottom:72px}
@@ -136,26 +124,12 @@
             main:not(.pdf) .stat-input-card:last-child{grid-column:span 2;border-bottom:0}
             main:not(.pdf) .stat-input-card input{margin-top:12px;font-size:44px}
 
-            /* Troškovi: svaka stavka u dva reda umjesto pet stisnutih kolona */
-            main:not(.pdf) .costs thead{display:none}
-            main:not(.pdf) .costs tbody tr{display:grid;grid-template-columns:1fr 62px auto 44px;align-items:center;column-gap:10px;padding:10px 0;border-bottom:1px solid var(--ink)}
-            main:not(.pdf) .costs tbody td{border:0;padding:0}
-            main:not(.pdf) .costs tbody td:nth-child(1){grid-column:1/4}
-            main:not(.pdf) .costs tbody td:nth-child(2){grid-row:2;grid-column:1}
-            main:not(.pdf) .costs tbody td:nth-child(3){grid-row:2;grid-column:2}
-            main:not(.pdf) .costs tbody td:nth-child(4){grid-row:2;grid-column:3/5}
-            main:not(.pdf) .costs tbody td:nth-child(5){grid-row:1;grid-column:4}
-            main:not(.pdf) .costs .cost-amount{border-bottom-color:var(--ink)}
-            main:not(.pdf) .costs tfoot tr{display:flex;justify-content:space-between}
-            main:not(.pdf) .costs tfoot td{padding-right:0}
-            main:not(.pdf) .costs tfoot td:last-child{display:none}
-
             main:not(.pdf) .prices td{font-size:16px;padding-right:8px}
             main:not(.pdf) .prices td:last-child{padding-right:0}
             main:not(.pdf) .prices td small{font-size:12px}
             main:not(.pdf) .inp-slike200{width:64px}
             main:not(.pdf) .frow{font-size:16px}
-            main:not(.pdf) .frow .fv{font-size:19px}
+            main:not(.pdf) .frow:not(.big) .fv{font-size:19px}
             main:not(.pdf) .frow.cash{display:block}
             main:not(.pdf) .frow.cash .fv{display:flex;align-items:baseline;margin-top:6px}
             main:not(.pdf) .inp-dark{flex:1;width:100%;min-width:0;text-align:left;font-size:36px}
@@ -165,7 +139,6 @@
            Klasa stoji na #print-area jer html2pdf kopira samo taj element. */
         .html2pdf__container{margin:0!important} /* bez ovoga desna ivica bude odsječena */
         .pdf{background:#fff}
-        .pdf .add-btn,.pdf .del-btn,.pdf .no-pdf{display:none}
         .pdf .hero,.pdf .section{padding-left:0;padding-right:0}
         .pdf .hero{padding-top:0;padding-bottom:16px}
         .pdf .mono{font-size:10px}
@@ -177,7 +150,6 @@
         .pdf .stat-input-card .pdf-val{font-size:32px;margin-top:8px}
         .pdf td{font-size:14px;padding-top:9px;padding-bottom:9px}
         .pdf td small{font-size:11px}
-        .pdf .costs .r{padding-right:0}
         .pdf .prices .pdf-val{font-weight:700}
         .pdf .total-row td{font-size:18px;padding-top:12px}
         .pdf .final{background:#fff;color:var(--ink);border-top:4px solid var(--ink);padding-bottom:0}
@@ -199,7 +171,7 @@
 <main id="print-area">
     <div class="hero">
         <div class="hero-line mono">
-            <span>Izveštaj o prodaji i troškovima</span>
+            <span>Izveštaj o prodaji</span>
             <div class="header-meta" id="headerMeta"></div>
         </div>
         <h1>OBRAČUN<span class="dot">.</span></h1>
@@ -241,23 +213,8 @@
         </div>
     </section>
 
-    <section class="section" id="cardTroskovi">
-        <div class="section-line mono"><span>03 / Dodatni troškovi</span><span>Informativno</span></div>
-        <h2>TROŠKOVI<span class="dot">.</span></h2>
-        <table class="costs">
-            <thead>
-                <tr class="mono"><th>Stavka / Opis</th><th>Iznos</th><th>Valuta</th><th class="r">Ukupno (RSD)</th><th class="no-pdf"></th></tr>
-            </thead>
-            <tbody id="extraCostsBody"></tbody>
-            <tfoot>
-                <tr class="total-row"><td colspan="3">Suma troškova</td><td class="r" id="totExtraCosts">0 RSD</td><td class="no-pdf"></td></tr>
-            </tfoot>
-        </table>
-        <button class="add-btn" onclick="addExtraCostRow()"><span>Dodaj trošak</span><span>+</span></button>
-    </section>
-
     <section class="section">
-        <div class="section-line mono"><span>04 / Obračun prodaje</span><span>200 / 300 RSD</span></div>
+        <div class="section-line mono"><span>03 / Obračun prodaje</span><span>200 / 300 RSD</span></div>
         <h2>PRODAJA<span class="dot">.</span></h2>
         <table class="prices">
             <thead>
@@ -284,10 +241,9 @@
     </section>
 
     <section class="section final">
-        <div class="section-line mono"><span>05 / Finalni obračun</span></div>
+        <div class="section-line mono"><span>04 / Finalni obračun</span></div>
         <h2>KASA<span class="dot">.</span></h2>
         <div class="frow"><span>Teorijski pazar (prihod)</span><span class="fv" id="fNeeded">0 RSD</span></div>
-        <div class="frow"><span>Ukupni troškovi (informativno)</span><span class="fv" id="fMinusCosts">0 RSD</span></div>
         <div class="frow cash">
             <label for="fCollected">Stvarno stanje u kasi</label>
             <span class="fv"><input class="inp-dark" type="number" id="fCollected" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()"> RSD</span>
@@ -301,7 +257,6 @@
 
 <script>
 const N = n => n.toLocaleString('sr-RS');
-const KURS = 117;
 
 window.addEventListener('DOMContentLoaded', () => {
     flatpickr("#eventDate", {
@@ -314,19 +269,6 @@ window.addEventListener('DOMContentLoaded', () => {
     updateHeader();
     calculate();
 });
-
-function addExtraCostRow() {
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-        <td><input type="text" class="cost-desc" aria-label="Opis troška" placeholder="Opis..."></td>
-        <td><input type="number" class="cost-amount" aria-label="Iznos" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()"></td>
-        <td><select class="cost-curr" aria-label="Valuta" onchange="calculate()"><option value="RSD">RSD</option><option value="EUR">EUR</option></select></td>
-        <td class="r row-din">0 RSD</td>
-        <td class="r no-pdf"><button class="del-btn" aria-label="Obriši trošak" onclick="this.closest('tr').remove(); calculate()">✕</button></td>
-    `;
-    document.getElementById('extraCostsBody').appendChild(tr);
-    calculate();
-}
 
 function calculate() {
     const total    = parseInt(document.getElementById('inpTot').value)    || 0;
@@ -345,21 +287,10 @@ function calculate() {
     document.getElementById('res300Tot').textContent  = N(slike300 * 300) + ' RSD';
     document.getElementById('grandTotal').textContent = N(prihod) + ' RSD';
 
-    let totalExtraDin = 0;
-    document.querySelectorAll('#extraCostsBody tr').forEach(tr => {
-        const val   = parseFloat(tr.querySelectorAll('input')[1].value) || 0;
-        const curr  = tr.querySelector('select').value;
-        const inDin = curr === 'EUR' ? val * KURS : val;
-        tr.querySelector('.row-din').textContent = N(inDin) + ' RSD';
-        totalExtraDin += inDin;
-    });
-    document.getElementById('totExtraCosts').textContent = N(totalExtraDin) + ' RSD';
-
     const collected = parseFloat(document.getElementById('fCollected').value) || 0;
     const razlika   = collected - prihod;
 
     document.getElementById('fNeeded').textContent     = N(prihod) + ' RSD';
-    document.getElementById('fMinusCosts').textContent = N(totalExtraDin) + ' RSD';
 
     const diffEl = document.getElementById('fDiff');
     const sign = razlika >= 0 ? '+' : '';
@@ -406,17 +337,14 @@ function generatePDF() {
     // Skrolovana stranica pomjera sadržaj u PDF-u, zato se snima sa vrha
     const scrollPos = window.scrollY;
 
-    // --- Sakrij kartice ---
+    // --- Sakrij unos osnovnih podataka (već su u zaglavlju) ---
     document.getElementById('cardOsnovni').style.display = 'none';
-    const cardTroskovi = document.getElementById('cardTroskovi');
-    const hasTroskovi  = document.getElementById('extraCostsBody').children.length > 0;
-    if (!hasTroskovi) cardTroskovi.style.display = 'none';
 
     const printArea = document.getElementById('print-area');
     printArea.classList.add('pdf');
     window.scrollTo(0, 0);
 
-    // --- Zamijeni inpute/selecte sa span elementima ---
+    // --- Zamijeni inpute sa span elementima ---
     const swaps = [];
     document.querySelectorAll('#print-area input').forEach(inp => {
         const span = document.createElement('span');
@@ -426,19 +354,11 @@ function generatePDF() {
         swaps.push({ span, inp });
     });
 
-    document.querySelectorAll('#print-area select').forEach(sel => {
-        const span = document.createElement('span');
-        span.textContent = sel.value;
-        sel.parentNode.replaceChild(span, sel);
-        swaps.push({ span, inp: sel });
-    });
-
     function restore() {
         swaps.forEach(({ span, inp }) => {
             if (span.parentNode) span.parentNode.replaceChild(inp, span);
         });
         document.getElementById('cardOsnovni').style.display = '';
-        if (!hasTroskovi) cardTroskovi.style.display = '';
         printArea.classList.remove('pdf');
         window.scrollTo(0, scrollPos);
 
