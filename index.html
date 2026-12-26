@@ -3,299 +3,301 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Obračun</title>
+    <meta name="theme-color" content="#EAE9E3">
+    <title>Obračun | Nikola Šegan Photography</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Boje, fontovi i razmaci prate portfolio.nikolasegan.com */
         :root{
-            --bg:#0c0b09;
-            --panel:#161410;
-            --panel-alt:#1c1914;
-            --hairline:rgba(201,169,98,.16);
-            --hairline-strong:rgba(201,169,98,.38);
-            --gold:#c9a962;
-            --gold-bright:#e6ca8f;
-            --ink:#f2ece0;
-            --ink-muted:#a89f8e;
-            --ink-faint:#6f6858;
-            --danger:#d45d55;
-            --success:#80b960;
-            --radius:3px;
+            --ink:#151515;
+            --paper:#EAE9E3;
+            --paper-dark:#D6D5CF;
+            --red:#D92B20;
+            --red-text:#AA2119;
+            --grey:#575754;
+            --pad:clamp(16px,3.2vw,64px);
+            --top:64px;
+            --sans:Arial,Helvetica,sans-serif;
+            --mono:"Courier New",monospace;
         }
         *{box-sizing:border-box;margin:0;padding:0}
-        @media (prefers-reduced-motion: reduce){ *{ animation:none!important; transition:none!important; } }
+        body{font-family:var(--sans);background:var(--paper);color:var(--ink);min-height:100vh}
+        input,select,button{font:inherit;color:inherit;background:transparent;border:0;border-radius:0;outline:none}
+        button{cursor:pointer}
+        input[type=number]{appearance:textfield;-moz-appearance:textfield}
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+        :focus-visible{outline:2px solid var(--red);outline-offset:3px}
+        .mono{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.03em;line-height:1.4;text-transform:uppercase}
+        .dot{color:var(--red)}
 
-        body{
-            font-family:'Jost',sans-serif;
-            background:
-                radial-gradient(ellipse 900px 500px at 15% -10%, rgba(201,169,98,.06), transparent 60%),
-                var(--bg);
-            color:var(--ink);
-            padding:28px 20px 60px;
-            min-height:100vh;
+        /* ---------- Gornja traka ---------- */
+        .top{
+            position:sticky;top:0;z-index:10;height:var(--top);padding:0 var(--pad);
+            display:flex;align-items:center;justify-content:space-between;gap:20px;
+            background:var(--paper);border-bottom:1px solid var(--ink);
         }
-        .container{max-width:860px;margin:0 auto}
+        .mark{display:flex;align-items:center;gap:10px}
+        .mark b{font-size:30px;font-weight:900;letter-spacing:-.09em;line-height:1}
+        .mark .mono{font-size:10px;line-height:1.15}
+        .btn-pdf{color:var(--red-text);padding:12px 0;border-bottom:1px solid currentColor}
+        .btn-pdf:hover{color:var(--ink)}
+        .btn-pdf:disabled{color:var(--grey);cursor:wait}
 
-        /* ---------- Header ---------- */
-        .header{
-            border:1px solid var(--hairline-strong);
-            border-radius:var(--radius);
-            padding:34px 36px;
-            margin-bottom:28px;
-            display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
-            position:relative;
-            background:linear-gradient(180deg, rgba(201,169,98,.04), transparent 40%);
-        }
-        .header::before{
-            content:"";position:absolute;top:10px;left:10px;right:10px;bottom:10px;
-            border:1px solid var(--hairline);pointer-events:none;
-        }
-        .header-eyebrow{
-            font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
-            margin-bottom:10px;font-weight:500;
-        }
-        .header h1{
-            font-family:'Cormorant Garamond',serif;font-weight:600;font-style:italic;
-            font-size:40px;color:var(--ink);letter-spacing:.01em;line-height:1;
-        }
-        .header-meta{
-            text-align:right;font-size:13px;color:var(--ink-muted);line-height:1.7;
-            font-weight:400;letter-spacing:.01em;
-        }
+        /* ---------- Naslov ---------- */
+        .hero,.section{padding-left:max(var(--pad),calc(50% - 590px));padding-right:max(var(--pad),calc(50% - 590px))}
+        .hero{padding-top:26px;padding-bottom:30px}
+        .hero-line{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+        .header-meta{display:flex;flex-wrap:wrap;gap:0 10px}
+        .header-meta span+span::before{content:"/";margin-right:10px}
+        h1{font-size:clamp(62px,16.5vw,218px);font-weight:900;letter-spacing:-.075em;line-height:.8;padding-top:.24em;margin-left:-.05em}
 
-        .actions-bar{margin-bottom:24px;display:flex;justify-content:flex-end}
-        .btn-pdf{
-            background:transparent;color:var(--gold);border:1px solid var(--hairline-strong);
-            padding:12px 26px;border-radius:var(--radius);cursor:pointer;
-            font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
-            transition:all .25s ease;
-        }
-        .btn-pdf:hover{background:var(--gold);color:#100e0a;border-color:var(--gold)}
-        .btn-pdf:disabled{opacity:.45;cursor:wait;background:transparent;color:var(--gold)}
+        /* ---------- Sekcije ---------- */
+        .section{padding-top:22px;padding-bottom:64px;border-top:1px solid var(--ink)}
+        .section-line{display:flex;justify-content:space-between;gap:20px;margin-bottom:20px}
+        h2{font-size:clamp(38px,6.4vw,76px);font-weight:900;letter-spacing:-.07em;line-height:.95;margin-bottom:34px;margin-left:-.04em}
 
-        /* ---------- Cards / sections ---------- */
-        .card{
-            background:var(--panel);border:1px solid var(--hairline);border-radius:var(--radius);
-            padding:30px 32px;margin-bottom:22px;page-break-inside:avoid;
-        }
-        .card h2{
-            font-family:'Jost',sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-            color:var(--ink);display:flex;align-items:baseline;gap:14px;
-            margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--hairline);
-        }
-        .card h2 .num{
-            font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
-            color:var(--gold);font-size:22px;letter-spacing:0;text-transform:none;
-        }
+        .form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+        .form-group label{display:block}
+        .form-group input{width:100%;font-size:20px;padding:10px 0;border-bottom:1px solid var(--ink)}
+        .form-group input:focus,.cost-desc:focus,.cost-amount:focus,.cost-curr:focus,.inp-slike200:focus{border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red);outline:none}
+        ::placeholder{color:var(--grey);opacity:1}
 
-        .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
-        .form-group label{display:block;font-size:10.5px;font-weight:500;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px}
-        input, select, textarea, button{transition:all .2s ease;outline:none;font-family:'Jost',sans-serif !important;}
-        .form-group input{
-            width:100%;padding:11px 12px;background:var(--panel-alt);color:var(--ink);
-            border:1px solid var(--hairline-strong);border-radius:var(--radius);font-size:14px;
+        /* ---------- Statistika ---------- */
+        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr) 1.35fr;border:1px solid var(--ink)}
+        .stat-input-card{padding:14px;border-right:1px solid var(--ink);min-width:0}
+        .stat-input-card:last-child{border-right:0}
+        .stat-input-card label{display:block}
+        .stat-input-card input,.stat-input-card .pdf-val{
+            display:block;width:100%;margin-top:26px;font-size:clamp(38px,5vw,60px);font-weight:900;
+            letter-spacing:-.06em;line-height:1.1;font-variant-numeric:tabular-nums;
         }
-        .form-group input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,98,.12)}
-        .form-group input::placeholder{color:var(--ink-faint)}
+        .stat-input-card:focus-within{box-shadow:inset 0 -4px 0 var(--red)}
+        .stat-input-card input:focus{outline:none}
+        .stat-input-card.skart input,.stat-input-card.skart .pdf-val{color:var(--red)}
+        .stat-input-card.readonly{background:var(--ink);color:var(--paper);box-shadow:none}
+        .stat-input-card.readonly input{pointer-events:none}
 
-        /* ---------- Stat ledger row ---------- */
-        .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden}
-        .stat-input-card{
-            background:var(--panel-alt);padding:16px 10px;text-align:center;
-            border-right:1px solid var(--hairline);display:flex;flex-direction:column;align-items:center;gap:8px;
-        }
-        .stat-input-card:nth-child(4){border-right:none}
-        .stat-input-card:nth-child(5){grid-column:span 4;border-right:none;border-top:1px solid var(--hairline)}
-        .stat-input-card .lbl{font-size:9.5px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.12em;font-weight:500}
-        .stat-input-card input{
-            width:100%;border:none;text-align:center;background:transparent;color:var(--ink);
-            font-family:'Jost',sans-serif;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;
-        }
-        .stat-input-card.readonly{background:rgba(147,169,128,.08)}
-        .stat-input-card.readonly input{pointer-events:none;color:var(--success)}
-        .stat-input-card:nth-child(2) input{color:var(--danger)}
-
-        /* ---------- Tables ---------- */
-        table{width:100%;border-collapse:collapse}
-        th{
-            padding:10px 12px;text-align:left;font-size:10px;color:var(--ink-muted);
-            text-transform:uppercase;letter-spacing:.12em;font-weight:500;border-bottom:1px solid var(--hairline-strong);
-            font-family:'Jost',sans-serif;
-        }
-        td{padding:14px 12px;border-bottom:1px solid var(--hairline);font-size:14px;color:var(--ink);font-family:'Jost',sans-serif;font-variant-numeric:tabular-nums;}
-        .total-row td{font-weight:600;color:var(--gold-bright);border-bottom:none;border-top:1px solid var(--hairline-strong);font-family:'Jost',sans-serif;font-size:16px}
-
-        /* ---------- Final summary ---------- */
-        .final{
-            background:var(--panel);border:1px solid var(--hairline-strong);border-radius:var(--radius);
-            padding:32px 34px;page-break-inside:avoid;position:relative;
-        }
-        .final h2{
-            font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:24px;
-            color:var(--gold-bright);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--hairline);
-        }
-        .frow{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--hairline);font-size:13.5px;color:var(--ink-muted)}
-        .frow .fv{color:var(--ink);font-weight:500;font-family:'Jost',sans-serif;font-variant-numeric:tabular-nums}
-        .frow.big{margin-top:8px;padding-top:20px;border-top:1px solid var(--hairline-strong);border-bottom:none;align-items:baseline}
-        .frow.big span:first-child{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-muted)}
-        .frow.big .fv{font-family:'Jost',sans-serif;font-size:30px;font-weight:700;}
-
-        .diff-positive { color: #4cd964 !important; }
-        .diff-negative { color: #ff4d4f !important; }
-
+        /* ---------- Tabele ---------- */
+        table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+        th{text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+        td{padding:16px 12px 16px 0;border-bottom:1px solid var(--ink);font-size:18px}
+        th:last-child,td:last-child{padding-right:0}
+        .r{text-align:right}
+        td.r{font-weight:700;white-space:nowrap}
+        td small{display:block;margin-top:4px;color:var(--grey);font-size:14px}
+        .tip{font-weight:700}
+        .total-row td{border-bottom:0;padding-top:20px;font-size:clamp(20px,2.6vw,30px);font-weight:900;letter-spacing:-.04em}
+        .cost-desc,.cost-amount,.cost-curr,.inp-slike200{font-size:18px;padding:6px 0;border-bottom:1px solid transparent}
+        .cost-desc,.cost-amount{width:100%}
+        .cost-amount,.inp-slike200{font-weight:700}
+        .cost-curr{cursor:pointer}
+        .inp-slike200{width:88px;border-bottom-color:var(--ink)}
+        .del-btn{width:44px;height:44px;font-size:18px;color:var(--red-text)}
+        .del-btn:hover{background:var(--red);color:#fff}
         .add-btn{
-            margin-top:16px;background:transparent;color:var(--gold);border:1px solid var(--hairline-strong);
-            width:100%;padding:12px;border-radius:var(--radius);cursor:pointer;
-            font-family:'Jost',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
-            transition:all .2s ease;
+            width:100%;margin-top:22px;padding:18px;border:1px solid var(--ink);
+            display:flex;justify-content:space-between;text-align:left;
+            font-size:clamp(18px,2.4vw,28px);font-weight:800;letter-spacing:-.04em;
         }
-        .add-btn:hover{border-color:var(--gold);background:rgba(201,169,98,.06)}
-        .del-btn{
-            background:transparent;color:var(--danger);border:1px solid rgba(192,101,95,.35);
-            border-radius:var(--radius);padding:5px 11px;cursor:pointer;font-family:'Jost',sans-serif;font-size:12px;
-        }
-        .del-btn:hover{background:rgba(192,101,95,.1)}
-        .inp-dark{
-            background:var(--panel-alt);border:1px solid var(--hairline-strong);color:var(--ink);
-            padding:8px 12px;border-radius:var(--radius);width:130px;text-align:right;font-size:16px;font-family:'Jost',sans-serif;font-weight:600;font-variant-numeric:tabular-nums;
-        }
-        .inp-dark:focus{border-color:var(--gold)}
-        .inp-slike200{width:72px;padding:8px;background:var(--panel-alt);color:var(--gold-bright);border:1px solid var(--hairline-strong);border-radius:var(--radius);font-family:'Jost',sans-serif;font-size:16px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;}
-        .inp-slike200:focus{border-color:var(--gold)}
+        .add-btn:hover{background:var(--ink);color:var(--paper)}
 
-        .pdf-mode .add-btn, .pdf-mode .del-btn, .pdf-mode .actions-bar { display: none !important; }
+        /* ---------- Finalni obračun ---------- */
+        .final{background:var(--ink);color:var(--paper);border-top:0;padding-top:28px;padding-bottom:72px}
+        .frow{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0;border-top:1px solid #575754;font-size:18px}
+        .frow .fv{font-size:22px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+        .inp-dark{width:190px;padding:8px 0;margin-right:6px;text-align:right;font-size:30px;font-weight:900;letter-spacing:-.04em;border-bottom:1px solid var(--paper)}
+        .inp-dark:focus{border-bottom-color:var(--red);box-shadow:0 1px 0 var(--red);outline:none}
+        .frow.big{display:block;padding:24px 0 0;border-top-color:var(--paper)}
+        .frow.big .fv{display:block;margin-top:14px;margin-left:-.03em;font-size:clamp(44px,11.5vw,150px);font-weight:900;letter-spacing:-.035em;line-height:1}
+        .diff-negative{color:#F0473B}
 
-        @media (max-width: 600px) {
-            .header{flex-direction:column;align-items:flex-start;gap:16px;padding:26px 22px}
-            .header-meta{text-align:left}
-            .stats-grid{grid-template-columns:repeat(2,1fr)}
-            .stat-input-card:nth-child(2){border-right:none}
-            .stat-input-card:nth-child(3){border-top:1px solid var(--hairline)}
-            .stat-input-card:nth-child(4){border-right:none;border-top:1px solid var(--hairline)}
-            .stat-input-card:nth-child(5){grid-column:span 2;border-right:none;border-top:1px solid var(--hairline)}
-            .frow{flex-direction:column;align-items:flex-start;gap:6px}
-            .frow.big{align-items:flex-start}
-            .inp-dark{width:100%;margin-top:5px}
-            .card{padding:24px 20px}
+        /* ---------- Kalendar ---------- */
+        .flatpickr-calendar{border:1px solid var(--ink);border-radius:0;box-shadow:none;background:var(--paper);font-family:var(--sans)}
+        .flatpickr-calendar::before,.flatpickr-calendar::after{display:none}
+        .flatpickr-day{border-radius:0;color:var(--ink)}
+        .flatpickr-day.prevMonthDay,.flatpickr-day.nextMonthDay{color:var(--grey)}
+        .flatpickr-day.today{border-color:var(--ink)}
+        .flatpickr-day:hover,.flatpickr-day:focus{background:var(--paper-dark);border-color:var(--paper-dark)}
+        .flatpickr-day.selected,.flatpickr-day.selected:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+        /* :not(.pdf) – PDF ima isti raspored i kad se pravi sa telefona */
+        @media (max-width:700px){
+            .mark .mono{display:none}
+            .top-mid{display:none}
+            main:not(.pdf) .section{padding-bottom:48px}
+            main:not(.pdf) h2{margin-bottom:26px}
+            main:not(.pdf) .form-grid{grid-template-columns:1fr;gap:22px}
+            main:not(.pdf) .stats-grid{grid-template-columns:1fr 1fr}
+            main:not(.pdf) .stat-input-card:nth-child(2n){border-right:0}
+            main:not(.pdf) .stat-input-card:nth-child(-n+4){border-bottom:1px solid var(--ink)}
+            main:not(.pdf) .stat-input-card:last-child{grid-column:span 2;border-bottom:0}
+            main:not(.pdf) .stat-input-card input{margin-top:12px;font-size:44px}
+
+            /* Troškovi: svaka stavka u dva reda umjesto pet stisnutih kolona */
+            main:not(.pdf) .costs thead{display:none}
+            main:not(.pdf) .costs tbody tr{display:grid;grid-template-columns:1fr 62px auto 44px;align-items:center;column-gap:10px;padding:10px 0;border-bottom:1px solid var(--ink)}
+            main:not(.pdf) .costs tbody td{border:0;padding:0}
+            main:not(.pdf) .costs tbody td:nth-child(1){grid-column:1/4}
+            main:not(.pdf) .costs tbody td:nth-child(2){grid-row:2;grid-column:1}
+            main:not(.pdf) .costs tbody td:nth-child(3){grid-row:2;grid-column:2}
+            main:not(.pdf) .costs tbody td:nth-child(4){grid-row:2;grid-column:3/5}
+            main:not(.pdf) .costs tbody td:nth-child(5){grid-row:1;grid-column:4}
+            main:not(.pdf) .costs .cost-amount{border-bottom-color:var(--ink)}
+            main:not(.pdf) .costs tfoot tr{display:flex;justify-content:space-between}
+            main:not(.pdf) .costs tfoot td{padding-right:0}
+            main:not(.pdf) .costs tfoot td:last-child{display:none}
+
+            main:not(.pdf) .prices td{font-size:16px;padding-right:8px}
+            main:not(.pdf) .prices td:last-child{padding-right:0}
+            main:not(.pdf) .prices td small{font-size:12px}
+            main:not(.pdf) .inp-slike200{width:64px}
+            main:not(.pdf) .frow{font-size:16px}
+            main:not(.pdf) .frow .fv{font-size:19px}
+            main:not(.pdf) .frow.cash{display:block}
+            main:not(.pdf) .frow.cash .fv{display:flex;align-items:baseline;margin-top:6px}
+            main:not(.pdf) .inp-dark{flex:1;width:100%;min-width:0;text-align:left;font-size:36px}
         }
+
+        /* ---------- PDF (bijeli papir, A4) ----------
+           Klasa stoji na #print-area jer html2pdf kopira samo taj element. */
+        .html2pdf__container{margin:0!important} /* bez ovoga desna ivica bude odsječena */
+        .pdf{background:#fff}
+        .pdf .add-btn,.pdf .del-btn,.pdf .no-pdf{display:none}
+        .pdf .hero,.pdf .section{padding-left:0;padding-right:0}
+        .pdf .hero{padding-top:0;padding-bottom:16px}
+        .pdf .mono{font-size:10px}
+        .pdf h1{font-size:92px}
+        .pdf .section{padding-top:12px;padding-bottom:22px;page-break-inside:avoid}
+        .pdf .section-line{display:none}
+        .pdf h2{font-size:28px;letter-spacing:-.05em;margin-bottom:14px}
+        .pdf .stat-input-card{padding:10px}
+        .pdf .stat-input-card .pdf-val{font-size:32px;margin-top:8px}
+        .pdf td{font-size:14px;padding-top:9px;padding-bottom:9px}
+        .pdf td small{font-size:11px}
+        .pdf .costs .r{padding-right:0}
+        .pdf .prices .pdf-val{font-weight:700}
+        .pdf .total-row td{font-size:18px;padding-top:12px}
+        .pdf .final{background:#fff;color:var(--ink);border-top:4px solid var(--ink);padding-bottom:0}
+        .pdf .frow{font-size:14px;padding:10px 0;border-top-color:var(--ink)}
+        .pdf .frow .fv{font-size:16px}
+        .pdf .frow.big{padding-top:14px}
+        .pdf .frow.big .fv{font-size:58px;margin-top:6px}
+        .pdf .diff-negative{color:var(--red)}
     </style>
 </head>
 <body>
 
-<div class="container" id="main-container">
-    <div class="actions-bar">
-        <button class="btn-pdf" id="pdfBtn" onclick="generatePDF()">Preuzmi kao PDF</button>
-    </div>
+<header class="top">
+    <div class="mark"><b>NS<span class="dot">.</span></b><span class="mono">Nikola Šegan<br>Photography</span></div>
+    <span class="mono top-mid">Interni obračun</span>
+    <button class="btn-pdf mono" id="pdfBtn" onclick="generatePDF()">Preuzmi PDF ↓</button>
+</header>
 
-    <div id="print-area">
-        <div class="header">
-            <div>
-                <div class="header-eyebrow">Izveštaj o prodaji i troškovima</div>
-                <h1>Obračun</h1>
-            </div>
+<main id="print-area">
+    <div class="hero">
+        <div class="hero-line mono">
+            <span>Izveštaj o prodaji i troškovima</span>
             <div class="header-meta" id="headerMeta"></div>
         </div>
-
-        <div class="card" id="cardOsnovni">
-            <h2><span class="num">I</span>Osnovni Podaci</h2>
-            <div class="form-grid">
-                <div class="form-group"><label>Ime Sale</label><input type="text" id="saleName" placeholder="Naziv sale..." oninput="updateHeader()"></div>
-                <div class="form-group"><label>Datum</label><input type="text" id="eventDate" placeholder="dd.mm.yyyy." oninput="updateHeader()"></div>
-                <div class="form-group"><label>Mladenci</label><input type="text" id="couple" placeholder="Ime i prezime..." oninput="updateHeader()"></div>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2><span class="num">II</span>Statistika Slika</h2>
-            <div class="stats-grid">
-                <div class="stat-input-card">
-                    <div class="lbl">Ukupno</div>
-                    <input type="number" id="inpTot" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()">
-                </div>
-                <div class="stat-input-card">
-                    <div class="lbl">Škart</div>
-                    <input type="number" id="inpSkart" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()">
-                </div>
-                <div class="stat-input-card">
-                    <div class="lbl">Gratis</div>
-                    <input type="number" id="inpGratis" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()">
-                </div>
-                <div class="stat-input-card">
-                    <div class="lbl">Ostalo</div>
-                    <input type="number" id="inpOst" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()">
-                </div>
-                <div class="stat-input-card readonly">
-                    <div class="lbl">Za Prodaju</div>
-                    <input type="number" id="sZaProdaju" value="0" readonly>
-                </div>
-            </div>
-        </div>
-
-        <div class="card" id="cardTroskovi">
-            <h2><span class="num">III</span>Dodatni Troškovi <span style="font-family:'Jost',sans-serif;text-transform:none;letter-spacing:0;color:var(--ink-faint);font-size:11px;font-weight:400">(informativno)</span></h2>
-            <div class="table-scroll">
-            <table>
-                <thead>
-                    <tr><th>Stavka / Opis</th><th>Iznos</th><th>Valuta</th><th>Ukupno (RSD)</th><th></th></tr>
-                </thead>
-                <tbody id="extraCostsBody"></tbody>
-                <tfoot>
-                    <tr class="total-row">
-                        <td colspan="3">SUMA TROŠKOVA</td>
-                        <td id="totExtraCosts">0 RSD</td>
-                        <td></td>
-                    </tr>
-                </tfoot>
-            </table>
-            </div>
-            <button class="add-btn" onclick="addExtraCostRow()">+ Dodaj trošak (npr. Sokovi...)</button>
-        </div>
-
-        <div class="card">
-            <h2><span class="num">IV</span>Obračun Prodaje</h2>
-            <div class="table-scroll">
-            <table>
-                <thead>
-                    <tr><th>Tip</th><th>Br. Slika</th><th>Cena</th><th>Suma (DIN)</th></tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Slika 200 RSD<br><small style="color:var(--ink-faint)">(Uža porodica/kumovi)</small></td>
-                        <td><input type="number" id="inp200Qty" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()" class="inp-slike200"></td>
-                        <td>200</td>
-                        <td id="res200Tot">0 RSD</td>
-                    </tr>
-                    <tr>
-                        <td>Slika 300 RSD<br><small style="color:var(--ink-faint)">(Gosti)</small></td>
-                        <td id="res300Qty" style="font-family:'Jost',sans-serif;font-size:16px;font-weight:700;color:var(--gold-bright)">0</td>
-                        <td>300</td>
-                        <td id="res300Tot">0 RSD</td>
-                    </tr>
-                </tbody>
-                <tfoot>
-                    <tr class="total-row"><td colspan="3">TEORIJSKI PAZAR</td><td id="grandTotal">0 RSD</td></tr>
-                </tfoot>
-            </table>
-            </div>
-        </div>
-
-        <div class="final">
-            <h2>Finalni Obračun</h2>
-            <div class="frow"><span>Teorijski pazar (Prihod)</span><span class="fv" id="fNeeded">0 RSD</span></div>
-            <div class="frow"><span>Ukupni troškovi (Informativno)</span><span class="fv" id="fMinusCosts">0 RSD</span></div>
-            <div class="frow">
-                <span>Stvarno stanje u kasi</span>
-                <span class="fv" id="fCollectedWrap"><input class="inp-dark" type="number" id="fCollected" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()"> RSD</span>
-            </div>
-            <div class="frow big">
-                <span>RAZLIKA (+/-)</span>
-                <span class="fv" id="fDiff">0 RSD</span>
-            </div>
-        </div>
+        <h1>OBRAČUN<span class="dot">.</span></h1>
     </div>
-</div>
+
+    <section class="section" id="cardOsnovni">
+        <div class="section-line mono"><span>01 / Osnovni podaci</span></div>
+        <div class="form-grid">
+            <div class="form-group"><label class="mono" for="saleName">Ime sale</label><input type="text" id="saleName" placeholder="Naziv sale..." oninput="updateHeader()"></div>
+            <div class="form-group"><label class="mono" for="eventDate">Datum</label><input type="text" id="eventDate" placeholder="dd.mm.yyyy." oninput="updateHeader()"></div>
+            <div class="form-group"><label class="mono" for="couple">Mladenci</label><input type="text" id="couple" placeholder="Ime i prezime..." oninput="updateHeader()"></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-line mono"><span>02 / Statistika slika</span><span>Broj komada</span></div>
+        <h2>SLIKE<span class="dot">.</span></h2>
+        <div class="stats-grid">
+            <div class="stat-input-card">
+                <label class="mono" for="inpTot">Ukupno</label>
+                <input type="number" id="inpTot" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()">
+            </div>
+            <div class="stat-input-card skart">
+                <label class="mono" for="inpSkart">Škart</label>
+                <input type="number" id="inpSkart" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()">
+            </div>
+            <div class="stat-input-card">
+                <label class="mono" for="inpGratis">Gratis</label>
+                <input type="number" id="inpGratis" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()">
+            </div>
+            <div class="stat-input-card">
+                <label class="mono" for="inpOst">Ostalo</label>
+                <input type="number" id="inpOst" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()">
+            </div>
+            <div class="stat-input-card readonly">
+                <label class="mono" for="sZaProdaju">Za prodaju</label>
+                <input type="number" id="sZaProdaju" value="0" readonly tabindex="-1">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="cardTroskovi">
+        <div class="section-line mono"><span>03 / Dodatni troškovi</span><span>Informativno</span></div>
+        <h2>TROŠKOVI<span class="dot">.</span></h2>
+        <table class="costs">
+            <thead>
+                <tr class="mono"><th>Stavka / Opis</th><th>Iznos</th><th>Valuta</th><th class="r">Ukupno (RSD)</th><th class="no-pdf"></th></tr>
+            </thead>
+            <tbody id="extraCostsBody"></tbody>
+            <tfoot>
+                <tr class="total-row"><td colspan="3">Suma troškova</td><td class="r" id="totExtraCosts">0 RSD</td><td class="no-pdf"></td></tr>
+            </tfoot>
+        </table>
+        <button class="add-btn" onclick="addExtraCostRow()"><span>Dodaj trošak</span><span>+</span></button>
+    </section>
+
+    <section class="section">
+        <div class="section-line mono"><span>04 / Obračun prodaje</span><span>200 / 300 RSD</span></div>
+        <h2>PRODAJA<span class="dot">.</span></h2>
+        <table class="prices">
+            <thead>
+                <tr class="mono"><th>Tip</th><th>Br. slika</th><th>Cena</th><th class="r">Suma (RSD)</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="tip">Slika 200 RSD</span><small>Uža porodica/kumovi</small></td>
+                    <td><input type="number" id="inp200Qty" aria-label="Broj slika po 200 RSD" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()" class="inp-slike200"></td>
+                    <td>200</td>
+                    <td class="r" id="res200Tot">0 RSD</td>
+                </tr>
+                <tr>
+                    <td><span class="tip">Slika 300 RSD</span><small>Gosti</small></td>
+                    <td class="tip" id="res300Qty">0</td>
+                    <td>300</td>
+                    <td class="r" id="res300Tot">0 RSD</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="total-row"><td colspan="3">Teorijski pazar</td><td class="r" id="grandTotal">0 RSD</td></tr>
+            </tfoot>
+        </table>
+    </section>
+
+    <section class="section final">
+        <div class="section-line mono"><span>05 / Finalni obračun</span></div>
+        <h2>KASA<span class="dot">.</span></h2>
+        <div class="frow"><span>Teorijski pazar (prihod)</span><span class="fv" id="fNeeded">0 RSD</span></div>
+        <div class="frow"><span>Ukupni troškovi (informativno)</span><span class="fv" id="fMinusCosts">0 RSD</span></div>
+        <div class="frow cash">
+            <label for="fCollected">Stvarno stanje u kasi</label>
+            <span class="fv"><input class="inp-dark" type="number" id="fCollected" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()"> RSD</span>
+        </div>
+        <div class="frow big">
+            <span class="mono">Razlika (+/-)</span>
+            <span class="fv" id="fDiff">0 RSD</span>
+        </div>
+    </section>
+</main>
 
 <script>
 const N = n => n.toLocaleString('sr-RS');
@@ -316,11 +318,11 @@ window.addEventListener('DOMContentLoaded', () => {
 function addExtraCostRow() {
     const tr = document.createElement('tr');
     tr.innerHTML = `
-        <td><input type="text" placeholder="Opis..." style="width:100%; border:none; background:transparent; color:var(--ink); font-family:'Jost',sans-serif; font-size:14px;"></td>
-        <td><input type="number" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()" style="width:100%; border:none; background:transparent; color:var(--ink); font-family:'Jost',sans-serif; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums;"></td>
-        <td><select onchange="calculate()" style="border:none; background:transparent; color:var(--ink); font-family:'Jost',sans-serif; font-size:14px;"><option value="RSD" style="background:#1c1914">RSD</option><option value="EUR" style="background:#1c1914">EUR</option></select></td>
-        <td class="row-din" style="color:var(--gold-bright); font-weight:600; font-family:'Jost',sans-serif;">0 RSD</td>
-        <td><button class="del-btn" onclick="this.closest('tr').remove(); calculate()">✕</button></td>
+        <td><input type="text" class="cost-desc" aria-label="Opis troška" placeholder="Opis..."></td>
+        <td><input type="number" class="cost-amount" aria-label="Iznos" value="0" inputmode="numeric" pattern="[0-9]*" oninput="calculate()" onfocus="this.select()"></td>
+        <td><select class="cost-curr" aria-label="Valuta" onchange="calculate()"><option value="RSD">RSD</option><option value="EUR">EUR</option></select></td>
+        <td class="r row-din">0 RSD</td>
+        <td class="r no-pdf"><button class="del-btn" aria-label="Obriši trošak" onclick="this.closest('tr').remove(); calculate()">✕</button></td>
     `;
     document.getElementById('extraCostsBody').appendChild(tr);
     calculate();
@@ -375,8 +377,13 @@ function updateHeader() {
     const rawDate = document.getElementById('eventDate').value;
     const sala     = document.getElementById('saleName').value || 'Bez naziva';
     const mladenci = document.getElementById('couple').value   || '';
-    const mladenciLine = mladenci ? `<br>${mladenci}` : '';
-    document.getElementById('headerMeta').innerHTML = `${sala}<br>${rawDate}${mladenciLine}`;
+    document.getElementById('headerMeta').replaceChildren(
+        ...[sala, rawDate, mladenci].filter(Boolean).map(text => {
+            const span = document.createElement('span');
+            span.textContent = text;
+            return span;
+        })
+    );
 }
 
 function generatePDF() {
@@ -396,70 +403,25 @@ function generatePDF() {
     const filename = (sala.replace(/\s+/g, '_') + datePart + mladenciPart + '.pdf')
         .replace(/[^a-zA-Z0-9čćžšđČĆŽŠĐ._-]/g, '');
 
+    // Skrolovana stranica pomjera sadržaj u PDF-u, zato se snima sa vrha
+    const scrollPos = window.scrollY;
+
     // --- Sakrij kartice ---
     document.getElementById('cardOsnovni').style.display = 'none';
     const cardTroskovi = document.getElementById('cardTroskovi');
     const hasTroskovi  = document.getElementById('extraCostsBody').children.length > 0;
     if (!hasTroskovi) cardTroskovi.style.display = 'none';
 
-    const container = document.getElementById('main-container');
     const printArea = document.getElementById('print-area');
-    container.classList.add('pdf-mode');
-
-    // Za PDF prebacujemo temu na "papir" (krem pozadina, tamno mastilo,
-    // zlatne linije) umesto da samo izbledimo tamnu ekransku temu —
-    // tako preuzet dokument liči na fin, štampan račun.
-    const styleOverride = document.createElement('style');
-    styleOverride.id = 'pdf-style-override';
-    styleOverride.textContent = `
-        #print-area { --pdf-ink:#2a2418; --pdf-ink-muted:#7a7060; --pdf-gold:#a3823f; --pdf-line:#d8cfb8; --pdf-paper:#faf6ec; --pdf-paper-alt:#f2ead8; }
-        body, #print-area, #main-container {
-            background: var(--pdf-paper) !important;
-            background-image: none !important;
-        }
-        #print-area * { animation: none !important; transition: none !important; }
-        #print-area .header { border-color: var(--pdf-line) !important; background: none !important; }
-        #print-area .header::before { border-color: var(--pdf-line) !important; }
-        #print-area .header-eyebrow, #print-area .card h2 .num, #print-area .final h2 { color: var(--pdf-gold) !important; }
-        #print-area .header h1, #print-area .card h2, #print-area .final h2 { color: var(--pdf-ink) !important; }
-        #print-area .header-meta { color: var(--pdf-ink-muted) !important; }
-        #print-area .card, #print-area .final {
-            background: var(--pdf-paper) !important;
-            border-color: var(--pdf-line) !important;
-            box-shadow: none !important;
-        }
-        #print-area .card h2, #print-area .final h2 { border-color: var(--pdf-line) !important; }
-        #print-area .stats-grid { border-color: var(--pdf-line) !important; }
-        #print-area .stat-input-card { background: var(--pdf-paper-alt) !important; border-color: var(--pdf-line) !important; }
-        #print-area .stat-input-card.readonly { background: var(--pdf-paper-alt) !important; }
-        #print-area th { color: var(--pdf-ink-muted) !important; border-color: var(--pdf-line) !important; }
-        #print-area td { color: var(--pdf-ink) !important; border-color: var(--pdf-line) !important; }
-        #print-area .total-row td { color: var(--pdf-gold) !important; border-color: var(--pdf-line) !important; }
-        #print-area .frow { color: var(--pdf-ink) !important; font-weight: 500 !important; border-color: var(--pdf-line) !important; }
-        #print-area .frow span:first-child { color: var(--pdf-ink) !important; }
-        #print-area .frow .fv:not(#fDiff) { color: var(--pdf-ink) !important; }
-        #print-area .frow.big { border-color: var(--pdf-gold) !important; }
-        #print-area .diff-positive { color: #2e7d32 !important; }
-        #print-area .diff-negative { color: #c62828 !important; }
-    `;
-    document.head.appendChild(styleOverride);
+    printArea.classList.add('pdf');
+    window.scrollTo(0, 0);
 
     // --- Zamijeni inpute/selecte sa span elementima ---
     const swaps = [];
-    const statCards = document.querySelectorAll('.stat-input-card');
     document.querySelectorAll('#print-area input').forEach(inp => {
         const span = document.createElement('span');
-        span.textContent = inp.value;
-        if (inp.classList.contains('inp-dark')) {
-            span.style.cssText = 'color:#a3823f; font-family:Jost,sans-serif; font-size:20px; font-weight:700;';
-        } else if (inp.closest('.stat-input-card')) {
-            const isSkart = inp.closest('.stat-input-card') === statCards[1];
-            span.style.cssText = `font-family:Jost,sans-serif; font-size:20px; font-weight:600; color:${isSkart ? '#a3453e' : '#2a2418'};`;
-        } else if (inp.classList.contains('inp-slike200')) {
-            span.style.cssText = 'font-size:15px; font-weight:700; color:#2a2418;';
-        } else {
-            span.style.cssText = 'font-size:14px; color:#2a2418;';
-        }
+        span.textContent = inp.type === 'number' ? N(Number(inp.value) || 0) : inp.value;
+        span.className = 'pdf-val';
         inp.parentNode.replaceChild(span, inp);
         swaps.push({ span, inp });
     });
@@ -467,7 +429,6 @@ function generatePDF() {
     document.querySelectorAll('#print-area select').forEach(sel => {
         const span = document.createElement('span');
         span.textContent = sel.value;
-        span.style.cssText = 'font-size:14px; color:#2a2418;';
         sel.parentNode.replaceChild(span, sel);
         swaps.push({ span, inp: sel });
     });
@@ -476,15 +437,13 @@ function generatePDF() {
         swaps.forEach(({ span, inp }) => {
             if (span.parentNode) span.parentNode.replaceChild(inp, span);
         });
-        const overrideEl = document.getElementById('pdf-style-override');
-        if (overrideEl) overrideEl.remove();
-
         document.getElementById('cardOsnovni').style.display = '';
         if (!hasTroskovi) cardTroskovi.style.display = '';
-        container.classList.remove('pdf-mode');
+        printArea.classList.remove('pdf');
+        window.scrollTo(0, scrollPos);
 
         btn.disabled = false;
-        btn.textContent = 'Preuzmi kao PDF';
+        btn.textContent = 'Preuzmi PDF ↓';
     }
 
     const opt = {
